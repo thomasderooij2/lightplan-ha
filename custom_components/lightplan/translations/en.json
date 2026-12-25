@@ -1,0 +1,13 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add LightPlan",
+        "description": "LightPlan appears in the sidebar. Your designs are stored in this Home Assistant."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "LightPlan is already set up."
+    }
+  }
+}
