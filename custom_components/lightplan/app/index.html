@@ -13,7 +13,7 @@
 <div id="app"></div>
 <div id="load" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"><span id="bartext">Loading LightPlan</span><div id="bar"></div></div>
 <script>(function () {
-  var S = {"index-BtCnoFNn.js":1487664,"damask-chair-Cm6HMKOf.glb":647868,"grass-CUynMQna.webp":176660,"index-DWng9FY5.css":16341,"leather-sofa-DSeBZjuV.glb":1624992,"marble-czCqB7E6.webp":149526,"plant-DZUbAGIx.glb":1850480,"sheen-chair-CIaIMQKe.glb":893736,"silk-pouf-De1LbT3h.glb":566984,"tiles-C-XFoAuk.webp":13808,"vase-flowers-B0ND-tmy.glb":459700,"velvet-sofa-BBQjp79K.glb":546364}, B = document.getElementById('bar'), T = document.getElementById('bartext'), got = {}, want = {}, seen = 0, dead = 0, mb = function (n) { return (n / 1048576).toFixed(1); };
+  var S = {"index-D4SnRKQ9.js":1620469,"damask-chair-Cm6HMKOf.glb":647868,"grass-CUynMQna.webp":176660,"index-DWng9FY5.css":16341,"leather-sofa-DSeBZjuV.glb":1624992,"marble-czCqB7E6.webp":149526,"plant-DZUbAGIx.glb":1850480,"sheen-chair-CIaIMQKe.glb":893736,"silk-pouf-De1LbT3h.glb":566984,"tiles-C-XFoAuk.webp":13808,"vase-flowers-B0ND-tmy.glb":459700,"velvet-sofa-BBQjp79K.glb":546364}, B = document.getElementById('bar'), T = document.getElementById('bartext'), got = {}, want = {}, seen = 0, dead = 0, mb = function (n) { return (n / 1048576).toFixed(1); };
   function show(label) { if (dead) return; var g = 0, w = 0, k; for (k in want) { w += want[k]; g += Math.min(got[k] || 0, want[k]); } var done = g >= w; seen = Math.max(seen, w ? g / w : 0); B.parentNode.hidden = done && !window.lpBoot; B.style.width = 100 * seen + '%'; B.parentNode.setAttribute('aria-valuenow', Math.round(100 * seen)); T.textContent = label + ' ' + mb(g) + ' of ' + mb(w) + ' MB'; if (done) { got = {}; want = {}; seen = 0; } }
   // Download a file and report how far it is. The browser keeps it, so using it afterwards is instant.
   window.lpFetch = function (url, label) {
@@ -24,7 +24,7 @@
       var rd = r.body.getReader(), P = [], n = 0; return rd.read().then(function next(c) { if (c.done) { var a = new Uint8Array(n), o = 0; P.forEach(function (p) { a.set(p, o); o += p.length; }); return a.buffer; } P.push(c.value); n += c.value.length; got[k] = Math.min(n, want[k] - 1); show(label); return rd.read().then(next); });
     }).then(function (b) { end(); return b; }, function (e) { end(); throw e; });
   };
-  window.lpBoot = 1; var js = "./assets/index-BtCnoFNn.js", css = "./assets/index-DWng9FY5.css";
+  window.lpBoot = 1; var js = "./assets/index-D4SnRKQ9.js", css = "./assets/index-DWng9FY5.css";
   Promise.all([lpFetch(js, 'Loading LightPlan'), lpFetch(css, 'Loading LightPlan')]).then(function () { return new Promise(function (ok, no) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = css; l.onload = ok; l.onerror = no; document.head.appendChild(l); }); }).then(function () { T.textContent = 'Starting…'; return new Promise(function (r) { setTimeout(r, 30); }); }).then(function () { return import(js); }).then(function () { window.lpBoot = 0; if (!Object.keys(want).length) B.parentNode.hidden = true; }).catch(function (e) { dead = 1; B.parentNode.hidden = false; T.textContent = 'LightPlan could not be loaded. Check your connection and reload the page.'; B.style.width = 0; console.error(e); });
 })();</script>
 </body>
