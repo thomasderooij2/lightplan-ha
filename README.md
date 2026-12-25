@@ -14,6 +14,7 @@ Draw your rooms, place the lamps, and see the light in 3D, with the real state o
 - **Live** shows the lights as they are now, with the current daylight.
 - **Try out** changes only the plan. **Apply to house** lists the differences and sends them. It can also save the plan's light as a Home Assistant scene.
 - **Control** changes the real lights straight away.
+- **Daylight** has two settings: follow the current daylight, and use the Home Assistant location. They work in every mode. Your location is never saved in a plan.
 - With Adaptive Lighting, a lamp you change here is marked as manually controlled, so it is not changed back. **Give back** ends that.
 
 Everyone who can sign in to this Home Assistant can open and change the designs. They are in `.storage/lightplan.db`, are part of backups, and stay when you remove the integration. Nothing is sent anywhere else.
